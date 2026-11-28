@@ -168,6 +168,10 @@ proc seekerView*(sim: Sim, slot: int): JsonNode =
      "your_last_order": lastOrderJson(me)}
 
 proc seatView*(sim: Sim, slot: int): JsonNode =
-  let half = phaseAt(sim.config, sim.tick).half
-  if roleOfSlot(slot, half) == roHider: hiderView(sim, slot)
-  else: seekerView(sim, slot)
+  let role = roleOfSlot(slot, phaseAt(sim.config, sim.tick).half)
+  result = if role == roHider: hiderView(sim, slot) else: seekerView(sim, slot)
+  result["you"]["role"] = %($role)
+  result["you"]["legal_intents"] = newJArray()
+  for intent in Intent:
+    if legalFor(intent, role):
+      result["you"]["legal_intents"].add(%($intent))
