@@ -17,14 +17,14 @@ team has the lights on and can shove and bolt down 48x48 crates; the seeking tea
 locked in its pen. In the HUNT act the lights go out, the pen opens, and the
 seekers sweep the dark with flashlights. A hider scores one point per tick it is not
 yet found. Held in a beam for half a second, or touched, and you are found. Sides swap
-at half time, so you will play both roles - your prompt must cover both.
+at half time. Your role stays the same when BUILD changes to HUNT.
 Every 5 seconds you issue ONE order. A deterministic controller executes it for the
 next 5 seconds: it steers you to your target, turns your aim, and holds the lock or pry
 button when the order says so. You do not drive motors directly.
 """
   ReplyRules = """Reply with a single JSON object and NOTHING else. Your reply MUST begin with '{'.
 Schema:
-{"intent":"<one of the legal intents for your role>",
+{"intent":"<one of you.legal_intents>",
  "target":[x,y],          // a point on the floor; clamped into the map
  "crate":"C0".."C9"|null,  // the crate a push/lock/pry order acts on
  "aim":"sweep|hold|track|target",
@@ -130,7 +130,7 @@ proc userPrompt*(view: JsonNode, prompt: string, retry: bool): string =
   if retry:
     result.add("\n\nYour previous reply was invalid. Respond with ONLY the " &
       "requested JSON object, beginning with '{' and carrying a legal " &
-      "\"intent\" for your role.")
+      "\"intent\" from you.legal_intents.")
 
 
 proc call*(client: LlmClient, view: JsonNode, prompt: string,

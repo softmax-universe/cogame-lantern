@@ -17,6 +17,7 @@ def main(game_bin: str, player_bin: str) -> None:
     config = dict(manifest["certification"]["game_config"])
     config["tokens"] = [f"policy-smoke-{slot}" for slot in range(6)]
     calls: list[tuple[str, int, tuple[str, ...]]] = []
+    roles_by_half: set[tuple[int, str]] = set()
 
     class Handler(BaseHTTPRequestHandler):
         def do_POST(self) -> None:
@@ -24,7 +25,13 @@ def main(game_bin: str, player_bin: str) -> None:
             assert self.path == "/v1/messages"
             calls.append(("prompt", 0, ()))
             user_text = request["messages"][0]["content"]
-            is_hider = '"crates":' in user_text and '"lit":' not in user_text
+            view = json.JSONDecoder().raw_decode(user_text.split("\n\n", 1)[1])[0]
+            role = view["you"]["role"]
+            roles_by_half.add((view["half"], role))
+            is_hider = role == "hider"
+            hider_intents = {"push", "lock", "hide", "flee", "scout", "wait"}
+            seeker_intents = {"sweep", "beeline", "chase", "pry", "hold", "wait"}
+            assert set(view["you"]["legal_intents"]) == (hider_intents if is_hider else seeker_intents)
             order = (
                 {
                     "intent": "hide",
@@ -135,6 +142,7 @@ def main(game_bin: str, player_bin: str) -> None:
             results = json.loads((out / "results.json").read_text())
             replay = json.loads((out / "replay.json").read_text())
             assert results["reason"] == "complete"
+            assert roles_by_half == {(1, "seeker"), (2, "hider")}
             assert results["policy_kinds"][:2] == ["scripted", "llm"]
             assert results["llm_turns"][0] == 0 and results["llm_turns"][1] > 0
             assert results["fallback_turns"] == [0] * 6

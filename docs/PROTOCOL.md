@@ -57,7 +57,7 @@ trajectory.
 
 ## The per-seat view
 
-Coordinates are integers in map pixels. Two shapes, one per role.
+Coordinates are integers in map pixels. Every decision identifies the current role in `you.role` and its valid intent names in `you.legal_intents`. Roles swap at halftime. The change from BUILD to HUNT keeps each seat in its current role.
 
 **Hider** — sees the full static map, **all ten crate positions and states**
 (it knows the fort it built: that asymmetry is what makes construction pay),
