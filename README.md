@@ -20,12 +20,12 @@ field a prompt player:
 ```bash
 coworld upload-policy coworld-lantern:latest --name my-lantern \
   --run /bin/lantern-player \
-  --use-llm --llm-model anthropic/claude-haiku-4.5 \
+  --use-llm --llm-model anthropic/claude-haiku-5.5 \
   --secret-env PLAYER_PROMPT="Build a warren, then vanish into it..."
 ```
 
 The manifest ships an ordinary selectable model player (`prompt`, configured
-with `COWORLD_LLM_ENABLED=true`, `COWORLD_LLM_MODEL=anthropic/claude-haiku-4.5`,
+with `COWORLD_LLM_ENABLED=true`, `COWORLD_LLM_MODEL=anthropic/claude-haiku-5.5`,
 and `PLAYER_PROMPT`) alongside two explicit scripted baselines (`baseline` =
 `PLAYER_SCRIPTED=warden` and `moth` = `PLAYER_SCRIPTED=moth`). Without
 `COWORLD_LLM_ENDPOINT`, or when a model seat fails to return a valid order, the
@@ -157,6 +157,8 @@ contents before training. Docker contexts exclude private JSONL evidence.
 greedy preserves null probabilities, while stochastic training requires actual
 gateway sampling evidence. Local HTTP fixture proof does not certify an actual
 platform-hosted episode or learner reinforcement-learning run.
+The default is `1`, which the hosted sidecar drops for `anthropic/` models.
+Claude Haiku 5.5 accepts no other temperature through the hosted sidecar.
 
 Publishing these changes requires the reviewed Metta runtime to be deployed and
 its episode/version/source environment pins verified. The old deployed runtime

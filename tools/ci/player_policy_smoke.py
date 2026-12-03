@@ -205,7 +205,7 @@ def main(game_bin: str, player_bin: str) -> None:
                 }
                 if slot == 1:
                     player_env["COWORLD_LLM_ENABLED"] = "true"
-                    player_env["COWORLD_LLM_MODEL"] = "anthropic/claude-haiku-4.5"
+                    player_env["COWORLD_LLM_MODEL"] = "anthropic/claude-haiku-5.5"
                     player_env["PLAYER_PROMPT"] = "Play both roles."
                 else:
                     player_env["PLAYER_SCRIPTED"] = "warden" if slot % 2 == 0 else "moth"

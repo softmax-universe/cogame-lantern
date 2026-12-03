@@ -93,7 +93,7 @@ suite "the platform contract":
     check modelPlayer["id"].getStr() == "prompt"
     check modelPlayer["run"][0].getStr() == "/bin/lantern-player"
     check modelPlayer["env"]["COWORLD_LLM_ENABLED"].getStr() == "true"
-    check modelPlayer["env"]["COWORLD_LLM_MODEL"].getStr() == "anthropic/claude-haiku-4.5"
+    check modelPlayer["env"]["COWORLD_LLM_MODEL"].getStr() == "anthropic/claude-haiku-5.5"
     check modelPlayer["env"]["PLAYER_PROMPT"].getStr().len > 0
     check not modelPlayer["env"].hasKey("PLAYER_SCRIPTED")
     check not modelPlayer["env"].hasKey("COWORLD_LLM_ENDPOINT")
@@ -199,7 +199,7 @@ suite "the policy set":
         inc prompts
         check policy["env"]["PLAYER_PROMPT"].getStr().len > 400
         check policy["env"]["COWORLD_LLM_ENABLED"].getStr() == "true"
-        check policy["env"]["COWORLD_LLM_MODEL"].getStr() == "anthropic/claude-haiku-4.5"
+        check policy["env"]["COWORLD_LLM_MODEL"].getStr() == "anthropic/claude-haiku-5.5"
       if policy["env"].hasKey("PLAYER_SCRIPTED"):
         inc scripts
         check policy["env"]["PLAYER_SCRIPTED"].getStr() in ["warden", "moth"]

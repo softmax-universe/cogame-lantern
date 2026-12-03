@@ -113,8 +113,8 @@ type LlmClient* = ref object
 
 proc newLlmClient*(selection: PromptSelection): LlmClient =
   result = LlmClient(selection: selection,
-    temperature: parseFloat(getEnv("COWORLD_LLM_TEMPERATURE", "0.4")),
-    model: getEnv("COWORLD_LLM_MODEL", "anthropic/claude-haiku-4.5"),
+    temperature: parseFloat(getEnv("COWORLD_LLM_TEMPERATURE", "1")),
+    model: getEnv("COWORLD_LLM_MODEL", "anthropic/claude-haiku-5.5"),
     maxOutputTokens: getEnv("PLAYER_MAX_OUTPUT_TOKENS", "900").parseInt())
   if classify(result.temperature) in {fcNan, fcInf, fcNegInf} or
       result.temperature < 0 or result.temperature > 1:
