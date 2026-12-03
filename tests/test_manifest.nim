@@ -199,7 +199,7 @@ suite "the policy set":
         inc prompts
         check policy["env"]["PLAYER_PROMPT"].getStr().len > 400
         check policy["env"]["COWORLD_LLM_ENABLED"].getStr() == "true"
-        check policy["env"]["COWORLD_LLM_MODEL"].getStr() == "anthropic/claude-haiku-5.5"
+        check policy["env"]["COWORLD_LLM_MODEL"].getStr() == "anthropic/claude-haiku-4.5"
       if policy["env"].hasKey("PLAYER_SCRIPTED"):
         inc scripts
         check policy["env"]["PLAYER_SCRIPTED"].getStr() in ["warden", "moth"]
